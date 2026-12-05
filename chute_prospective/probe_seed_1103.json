@@ -1,0 +1,271 @@
+{
+  "seed": 1103,
+  "geometry": [
+    32,
+    23
+  ],
+  "parent": {
+    "rms_speed_first_m_s": 0.0837401337472063,
+    "rms_speed_last_m_s": 0.08610252609534752,
+    "rms_speed_drift": 0.028210993252921906,
+    "mean_vx_drift": 0.017549031526055657,
+    "lid_height_drift": 0.0024602929016744783,
+    "passed": true,
+    "map_passed": true,
+    "signal_mm_s": 2.1809328932576677,
+    "half_drift_mm_s": 1.023290212924142,
+    "drift_limit_mm_s": 2.7435111050070895,
+    "block_scatter_mm_s": 1.3781877751811265
+  },
+  "restart_zero_difference_mm_s": 0.839310046335061,
+  "arms": {
+    "0.0": {
+      "rms_speed_first_m_s": 0.0829367831544002,
+      "rms_speed_last_m_s": 0.07996061530528639,
+      "rms_speed_drift": 0.035884775559394344,
+      "mean_vx_drift": 0.07300736909509821,
+      "lid_height_drift": 0.0038003519826966784,
+      "passed": true,
+      "map_passed": true,
+      "signal_mm_s": 2.0643268936059003,
+      "half_drift_mm_s": 0.8688299122627249,
+      "drift_limit_mm_s": 2.4814416477518186,
+      "block_scatter_mm_s": 1.2204033310852387,
+      "load_mean_N": 0.0,
+      "load_rms_N": 0.0,
+      "restores_neighbor_history": true
+    },
+    "0.04": {
+      "rms_speed_first_m_s": 0.08029072175538093,
+      "rms_speed_last_m_s": 0.0845015680327886,
+      "rms_speed_drift": 0.05244499221512438,
+      "mean_vx_drift": 0.04714710812671233,
+      "lid_height_drift": 0.0017646636424446405,
+      "passed": true,
+      "map_passed": true,
+      "signal_mm_s": 2.129821499756751,
+      "half_drift_mm_s": 0.8477990662651586,
+      "drift_limit_mm_s": 2.926887308765529,
+      "block_scatter_mm_s": 1.463905988778436,
+      "load_mean_N": -3.9282188235294094e-08,
+      "load_rms_N": 5.385840545649653e-07,
+      "restores_neighbor_history": true
+    },
+    "-0.04": {
+      "rms_speed_first_m_s": 0.08350158681126964,
+      "rms_speed_last_m_s": 0.0826170987144913,
+      "rms_speed_drift": 0.010592470521278343,
+      "mean_vx_drift": 0.006407952861132165,
+      "lid_height_drift": 0.004497622410958159,
+      "passed": true,
+      "map_passed": true,
+      "signal_mm_s": 1.8151072887716007,
+      "half_drift_mm_s": 1.1545002449481239,
+      "drift_limit_mm_s": 2.2745093981384157,
+      "block_scatter_mm_s": 1.206832236897995,
+      "load_mean_N": -3.261955411764706e-07,
+      "load_rms_N": 5.361622178784218e-07,
+      "restores_neighbor_history": true
+    },
+    "0.02": {
+      "rms_speed_first_m_s": 0.08116249133682381,
+      "rms_speed_last_m_s": 0.07952329847283751,
+      "rms_speed_drift": 0.020196433561701022,
+      "mean_vx_drift": 0.05910807553234239,
+      "lid_height_drift": 0.0044659511498088555,
+      "passed": true,
+      "map_passed": true,
+      "signal_mm_s": 1.6332474747803978,
+      "half_drift_mm_s": 0.7623799126552964,
+      "drift_limit_mm_s": 2.3276051769846324,
+      "block_scatter_mm_s": 1.188258479332379,
+      "load_mean_N": -1.1139886647058825e-07,
+      "load_rms_N": 2.6184555456432336e-07,
+      "restores_neighbor_history": true
+    },
+    "-0.02": {
+      "rms_speed_first_m_s": 0.08219905717220849,
+      "rms_speed_last_m_s": 0.08090228674147598,
+      "rms_speed_drift": 0.015775976943576745,
+      "mean_vx_drift": 0.036236093962689495,
+      "lid_height_drift": 0.0029711502329512573,
+      "passed": true,
+      "map_passed": true,
+      "signal_mm_s": 1.951252891101919,
+      "half_drift_mm_s": 1.0558753412511548,
+      "drift_limit_mm_s": 2.512103685365006,
+      "block_scatter_mm_s": 1.2928332365715665,
+      "load_mean_N": 7.614121588235294e-08,
+      "load_rms_N": 2.786573428157346e-07,
+      "restores_neighbor_history": true
+    }
+  },
+  "outcomes": [
+    {
+      "amplitude": 0.04,
+      "gain": [
+        -7.711811448242693e-06,
+        2.532671675535633e-05
+      ],
+      "block_gain": [
+        [
+          0.00012236456200933525,
+          0.00015980186580875257
+        ],
+        [
+          -8.205863923327893e-05,
+          -9.441044463270298e-05
+        ],
+        [
+          -0.000161359261926068,
+          -5.345746032623289e-08
+        ],
+        [
+          2.9489682092175617e-05,
+          0.0002140127112211147
+        ],
+        [
+          -4.199319340687746e-05,
+          9.177342293735673e-05
+        ],
+        [
+          0.00010372619416406455,
+          8.053062011684687e-05
+        ],
+        [
+          3.554682694458312e-05,
+          -0.0002527519373142241
+        ],
+        [
+          -6.499002217619107e-05,
+          1.9098689182732963e-06
+        ]
+      ],
+      "block_standard_error": [
+        3.43781016574458e-05,
+        5.2441366597331784e-05
+      ],
+      "odd_response_mm_s": 0.4185097022206833,
+      "even_response_mm_s": 0.7884087137555164,
+      "axial_odd_mm_s": 1.3717603550525368,
+      "packing_rms_change": 0.005474267171993535,
+      "scores": [
+        {
+          "model": "refit scalar",
+          "mm_s_per_amplitude": 6.730953635034055,
+          "left": -1.9601308513524878e-05,
+          "right": 1.9601308513537384e-05,
+          "symmetric_min": 3.1281734279599866e-05,
+          "relative_residual": 3.6220323945101992e-12
+        },
+        {
+          "model": "tensor scalar",
+          "mm_s_per_amplitude": 6.728287948943264,
+          "left": -1.8615292596460987e-05,
+          "right": 1.8615292596449562e-05,
+          "symmetric_min": 3.050317378063548e-05,
+          "relative_residual": 3.701419681223058e-12
+        },
+        {
+          "model": "refit tangent",
+          "mm_s_per_amplitude": 6.730953612185134,
+          "left": -1.960130753627376e-05,
+          "right": 1.9601307536270017e-05,
+          "symmetric_min": 3.1281726610191016e-05,
+          "relative_residual": 3.987396203703467e-12
+        },
+        {
+          "model": "tensor tangent",
+          "mm_s_per_amplitude": 6.728350458025653,
+          "left": -1.867535046699224e-05,
+          "right": 1.867535046699957e-05,
+          "symmetric_min": 3.054624199382102e-05,
+          "relative_residual": 3.885737754082179e-12
+        }
+      ]
+    },
+    {
+      "amplitude": 0.02,
+      "gain": [
+        2.381772219480129e-05,
+        3.4881865825005584e-05
+      ],
+      "block_gain": [
+        [
+          -0.00035904852405944487,
+          -5.234810564055972e-05
+        ],
+        [
+          2.0227721452657165e-05,
+          -0.0002984269551436073
+        ],
+        [
+          -9.592301283677347e-05,
+          -2.5727653290711126e-05
+        ],
+        [
+          -4.067763022651693e-05,
+          0.0004210817027150547
+        ],
+        [
+          0.00024874786477918306,
+          1.0233304285571913e-05
+        ],
+        [
+          0.00026689573072953776,
+          0.00017876769066807024
+        ],
+        [
+          0.0003484497865959404,
+          0.0001402406551691491
+        ],
+        [
+          -0.00020070618485402023,
+          -9.584891412021454e-05
+        ]
+      ],
+      "block_standard_error": [
+        8.768588058247265e-05,
+        7.571436133667827e-05
+      ],
+      "odd_response_mm_s": 0.34079549031278855,
+      "even_response_mm_s": 0.6153486662405961,
+      "axial_odd_mm_s": 2.536979369479415,
+      "packing_rms_change": 0.0041975258119309735,
+      "scores": [
+        {
+          "model": "refit scalar",
+          "mm_s_per_amplitude": 20.87157060497932,
+          "left": -1.9601308513524878e-05,
+          "right": 1.9601308513537384e-05,
+          "symmetric_min": 3.1281734279599866e-05,
+          "relative_residual": 3.6220323945101992e-12
+        },
+        {
+          "model": "tensor scalar",
+          "mm_s_per_amplitude": 20.728956065219755,
+          "left": -1.8615292596460987e-05,
+          "right": 1.8615292596449562e-05,
+          "symmetric_min": 3.050317378063548e-05,
+          "relative_residual": 3.701419681223058e-12
+        },
+        {
+          "model": "refit tangent",
+          "mm_s_per_amplitude": 20.871570670766936,
+          "left": -1.960130753627376e-05,
+          "right": 1.9601307536270017e-05,
+          "symmetric_min": 3.1281726610191016e-05,
+          "relative_residual": 3.987396203703467e-12
+        },
+        {
+          "model": "tensor tangent",
+          "mm_s_per_amplitude": 20.738751853342272,
+          "left": -1.867535046699224e-05,
+          "right": 1.867535046699957e-05,
+          "symmetric_min": 3.054624199382102e-05,
+          "relative_residual": 3.885737754082179e-12
+        }
+      ]
+    }
+  ]
+}

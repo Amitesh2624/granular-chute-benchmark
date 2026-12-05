@@ -1,0 +1,156 @@
+{
+  "seed": 1123,
+  "geometry": [
+    32,
+    23
+  ],
+  "parent": {
+    "rms_speed_first_m_s": 0.08170526298837794,
+    "rms_speed_last_m_s": 0.08434696200812451,
+    "rms_speed_drift": 0.03233205454735935,
+    "mean_vx_drift": 0.058153378332656734,
+    "lid_height_drift": 0.0020736527415437106,
+    "passed": true,
+    "map_passed": true,
+    "signal_mm_s": 2.1704666115631284,
+    "half_drift_mm_s": 0.8315709996721172,
+    "drift_limit_mm_s": 2.8764298852314267,
+    "block_scatter_mm_s": 1.4246934577271573
+  },
+  "restart_zero_difference_mm_s": 0.837709714860558,
+  "arms": {
+    "0.0": {
+      "rms_speed_first_m_s": 0.08079365692924168,
+      "rms_speed_last_m_s": 0.08138276844639779,
+      "rms_speed_drift": 0.007291556534840986,
+      "mean_vx_drift": 0.0024757771519594396,
+      "lid_height_drift": 0.0006348614727776052,
+      "passed": true,
+      "map_passed": true,
+      "signal_mm_s": 2.169537238788886,
+      "half_drift_mm_s": 1.0560581930982076,
+      "drift_limit_mm_s": 2.300665212639664,
+      "block_scatter_mm_s": 1.1405377202338804,
+      "load_mean_N": 0.0,
+      "load_rms_N": 0.0,
+      "restores_neighbor_history": true
+    },
+    "0.04": {
+      "rms_speed_first_m_s": 0.07997333930754673,
+      "rms_speed_last_m_s": 0.08165356697658713,
+      "rms_speed_drift": 0.021009847576564097,
+      "mean_vx_drift": 0.006684441285796078,
+      "lid_height_drift": 0.0003082167555386582,
+      "passed": true,
+      "map_passed": true,
+      "signal_mm_s": 1.802925277642284,
+      "half_drift_mm_s": 0.9774319433093395,
+      "drift_limit_mm_s": 2.409175730860042,
+      "block_scatter_mm_s": 1.2442938927643221,
+      "load_mean_N": 1.9919557647058824e-07,
+      "load_rms_N": 5.195414353618844e-07,
+      "restores_neighbor_history": true
+    },
+    "-0.04": {
+      "rms_speed_first_m_s": 0.0784004145397204,
+      "rms_speed_last_m_s": 0.07762522141675346,
+      "rms_speed_drift": 0.009887615104052743,
+      "mean_vx_drift": 0.0036104494450648447,
+      "lid_height_drift": 0.0011563983915955447,
+      "passed": true,
+      "map_passed": true,
+      "signal_mm_s": 1.4515101478101462,
+      "half_drift_mm_s": 1.043363231954689,
+      "drift_limit_mm_s": 2.251190081972733,
+      "block_scatter_mm_s": 1.228553676096901,
+      "load_mean_N": 1.6089141764705883e-07,
+      "load_rms_N": 4.568228725543381e-07,
+      "restores_neighbor_history": true
+    }
+  },
+  "outcomes": [
+    {
+      "amplitude": 0.04,
+      "gain": [
+        1.2488088642685978e-05,
+        3.944285678362078e-06
+      ],
+      "block_gain": [
+        [
+          0.0002086373740466365,
+          2.5979737136160007e-05
+        ],
+        [
+          4.534675594387672e-05,
+          1.0668324375920164e-05
+        ],
+        [
+          -0.0001659751524907032,
+          8.233732177783677e-06
+        ],
+        [
+          -8.688169110548275e-05,
+          8.36869904218553e-05
+        ],
+        [
+          -4.617086713208462e-05,
+          -3.796828384492682e-05
+        ],
+        [
+          6.21373478685301e-05,
+          -0.00010371874786663646
+        ],
+        [
+          4.587062673921389e-05,
+          -4.0949327084685973e-07
+        ],
+        [
+          3.842995053476182e-05,
+          4.437303137422622e-05
+        ]
+      ],
+      "block_standard_error": [
+        3.985929145357265e-05,
+        1.9779787861803353e-05
+      ],
+      "odd_response_mm_s": 0.34535547541346884,
+      "even_response_mm_s": 0.9157848616494992,
+      "axial_odd_mm_s": 0.6457977393826851,
+      "packing_rms_change": 0.004776729891785769,
+      "scores": [
+        {
+          "model": "refit scalar",
+          "mm_s_per_amplitude": 6.621741839282934,
+          "left": -1.9682218575611894e-05,
+          "right": 1.968221857562786e-05,
+          "symmetric_min": 3.134340904816176e-05,
+          "relative_residual": 3.678818936102493e-12
+        },
+        {
+          "model": "tensor scalar",
+          "mm_s_per_amplitude": 6.595351274970221,
+          "left": -1.8706210966238585e-05,
+          "right": 1.8706210966238094e-05,
+          "symmetric_min": 3.055492423546987e-05,
+          "relative_residual": 3.749806156915002e-12
+        },
+        {
+          "model": "refit tangent",
+          "mm_s_per_amplitude": 6.621741892980669,
+          "left": -1.968221758142934e-05,
+          "right": 1.968221758143624e-05,
+          "symmetric_min": 3.134340104742408e-05,
+          "relative_residual": 3.915301376015588e-12
+        },
+        {
+          "model": "tensor tangent",
+          "mm_s_per_amplitude": 6.599991858115732,
+          "left": -1.876616096372289e-05,
+          "right": 1.8766160963721352e-05,
+          "symmetric_min": 3.060143237640546e-05,
+          "relative_residual": 3.7911055940985444e-12
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "design": "Prospective geometry-transfer screen, frozen before new DEM labels",
+  "blind": [
+    {"width": 28, "depth": 33, "seeds": [1201, 1213]},
+    {"width": 52, "depth": 33, "seeds": [1223, 1237]},
+    {"width": 64, "depth": 21, "seeds": [1249, 1277]}
+  ],
+  "tan_theta": 0.60,
+  "axial_cells": 8,
+  "blind_steps": {"warmup": 400000, "sample_every": 4000, "snapshots": 81},
+  "uniform_extension": {"warmup": 120000, "sample_every": 4000, "snapshots": 121, "max_extensions": 1},
+  "grid_depth": 48,
+  "models": [
+    "Kim–Kamrin", "Refitted Kim–Kamrin", "Tensor correction", "Matched tensor",
+    "Refitted + tensor", "Refit + solver fit", "Tensor + solver fit",
+    "Refit axial + tensor stress and viscosity", "Local μ(I)", "Zero transverse"
+  ],
+  "primary": "Equal geometry and packing weighted dimensionless transverse vector RMSE; also report every case and dimensional RMSE",
+  "mask": "Central half-span, packing > 0.4, z > 5d; one common DEM mask per run",
+  "eligibility": "Existing scalar and transverse stationarity rules. Report every attempt and model convergence. Report both eligible and all-run summaries.",
+  "probe": {
+    "parents": [{"width": 32, "depth": 23, "seeds": [1103, 1123]}, {"width": 48, "depth": 23, "seeds": [1151, 1171]}],
+    "tuning_seed": 1103,
+    "amplitude": 0.04,
+    "half_amplitude": 0.02,
+    "parent_steps": {"warmup": 320000, "sample_every": 4000, "snapshots": 81},
+    "branch_steps": {"warmup": 80000, "sample_every": 2000, "snapshots": 161},
+    "drive": "a_y = signed amplitude * g_n * sin(2*pi*y/W) * sin(pi*(z-floor)/H)^2 inside the nominal layer and zero outside",
+    "selection": "Choose half amplitude if both loop gains resolve at two block standard errors and agree within two paired block standard errors; otherwise use full amplitude for an exploratory mechanism screen."
+  }
+}

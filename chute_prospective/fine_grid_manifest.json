@@ -1,0 +1,9 @@
+{
+  "frozen_utc": "2026-12-05T15:18:22.595509+00:00",
+  "files": {
+    "blind_chute_w64_h21_s1249_refined.npz": "d5474fa47d68b427efdd8a2434418e4f921bf8d1ef488e70f179ef8dc2667b62",
+    "blind_chute_w64_h21_s1277_refined.npz": "7492eb4ca3d7df2167a3e079649f20e5104dd7b0b45239a81831cd194209b752"
+  },
+  "reason": "48-depth axial nonconvergence before scoring",
+  "source_sha256": "913d0e73ca9a2f976c89ece4901487ffc634f991e687f570f361f02a6f0db5bf"
+}

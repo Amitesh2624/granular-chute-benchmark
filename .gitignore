@@ -1,0 +1,12 @@
+# Data distributed separately from the code and frozen predictions
+/dataset/v1/runs/
+/dem_generated/
+/sheargravity/output-shear-*.txt
+
+# Local build, download, and notebook artifacts
+/dataset/.dataset-build-*/
+.cache/
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+.DS_Store

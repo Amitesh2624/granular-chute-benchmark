@@ -1,0 +1,176 @@
+#processors	3 1 3
+units 		si
+dimension 	3
+newton		off
+boundary 	p p f
+atom_style 	sphere
+comm_modify 	mode single vel yes
+neighbor 	0.0006 nsq
+#neigh_modify 	every 1 check no page 100000 one 10000
+
+variable 	rho equal 2450
+variable	dl equal 0.0008
+variable	ds equal 0.0008
+variable	err equal 0.2
+variable	dllower equal ${dl}*(1-${err})
+variable	dlupper equal ${dl}*(1+${err})
+variable	dslower equal ${ds}*(1-${err})
+variable	dsupper equal ${ds}*(1+${err})
+variable	cl equal 0.5
+variable	cs equal 0.5
+variable	d equal ${cl}*${dl}+${cs}*${ds} 
+
+#lattice 	sc $d
+read_restart	packing-2000000.restart
+
+variable	Pload equal 100
+variable	Kappa equal 20000.0  # Keep this number above 10000
+variable	kn equal ${Kappa}  # units N/m
+variable	kt equal ${kn}*0.5
+variable	e equal 0.1  # Restitution coefficient
+variable	m equal 1/6*3.14*($d)^3*v_rho               # Average mass of each grain 1.282*10^(-6) kg
+variable	gamman equal -2*ln($e)/(3.14^2+(ln($e))^2)^0.5*(2*v_kn/$m)^0.5
+variable	gammat equal  0
+pair_style  gran/hooke/history ${kn} ${kt} ${gamman} ${gammat} 0.4 1
+pair_coeff	* *
+
+#set		    type 1 density ${rho}
+#set		type 2 density ${rho}
+
+variable	width equal 20
+variable	length equal 10  # multiple d
+variable	gp equal 15*(v_m*v_kn)^0.5  # gp in Cruz paper
+
+#region		top   	block 0 20 0 8 43 100
+#region		1   	block 0 100 -100 100 $(53*v_d) $(56*v_d)   units box
+#group	        top     region 1
+
+#region		bottom  block 0 20 0 8 0  3
+region		2	block 0 100 -100 100 -100  $(3*v_d)    units box
+group	        bottom  region 2
+#region		middle  block 0 20 0 8 3  43
+
+region		3       block INF INF INF INF $(3*v_d) $(53*v_d)
+group	        flow  region 3
+#group	        boundary union bottom top
+#group	        middle subtract all boundary
+
+#######Deleting the extra atoms#########
+region     4    block 0 100 -100 100 $(53*v_d) $(100*v_d)   units box
+delete_atoms    region 4
+#####################################
+
+set		group bottom type 3
+#set     group top    type 1
+
+set		type 1 density ${rho}
+set		type 2 density ${rho}
+set		type 3 density ${rho}
+#set		group middle type 1
+
+####### pair style coeff ########
+#pair_style 	hybrid/overlay gran/hooke/history ${kn} ${kt} ${gamman} ${gammat} 0.4 1	gran/hooke/history 0 0 0 0 0 0   gran/hooke/history ${kn} 0.0 0.0 0.0 0.4 1
+
+#pair_style  gran/hooke/history ${kn} ${kt} ${gamman} ${gammat} 0.4 1
+#pair_coeff  * * 
+
+#pair_style  gran/hooke/history 0 0 0 0 0 0
+#pair_coeff  1 1 
+
+#pair_style  gran/hooke/history ${kn} 0 0 0 0.4 1
+#pair_coeff  * *
+
+#pair_style  gran/hooke/history ${kn} 0 0 0 0.4 1
+#pair_coeff  1 3 
+
+#pair_style  gran/hooke/history ${kn} ${kt} ${gamman} ${gammat} 0.4 1
+#pair_coeff  2 3
+
+#pair_style  gran/hooke/history ${kn} ${kt} ${gamman} ${gammat} 0.4 1
+#pair_coeff  2 2
+
+#pair_style  gran/hooke/history ${kn} ${kt} ${gamman} ${gammat} 0.4 1
+#pair_coeff  3 3
+
+#pair_coeff	1 1 gran/hooke/history 2
+
+#pair_coeff	1 2 gran/hooke/history 3
+
+#pair_coeff	1 3 gran/hooke/history 3
+
+#pair_coeff	2 3 gran/hooke/history 1
+
+#pair_coeff	2 2 gran/hooke/history 1
+
+#pair_coeff	3 3 gran/hooke/history 1
+#################################
+
+# without defining groups?
+
+variable		theta equal 26.0       
+fix             4 flow nve/sphere
+fix				5 flow gravity 9.8 chute v_theta         # same as 3D heap flow
+
+#fix	    	6 bottom setforce 0 0 0
+velocity	bottom set 0 0 0
+
+#variable    Ptop equal fcm(top,z)/(($d)^2*${width}*${length})
+variable    Pbot equal fcm(bottom,z)/(($d)^2*${width}*${length})
+#variable	inert equal 0.1              # Inertial number 0.0952
+#variable	Vx equal 0.0 #50*${inert}*(${Pload}/(${rho}))^0.5      
+#variable	Vz equal (-${Pload}*($d)^2*${width}*${length}+fcm(top,z))/${gp}  # fcm in units N
+#variable	Vy equal 0.0
+#variable    Vzz atom Vz
+   
+#fix 		8 top move variable NULL NULL NULL v_Vx v_Vy v_Vz
+
+compute		stress all stress/atom NULL pair
+# fix		 	9 all enforce2d
+
+
+compute		1 all erotate/sphere
+thermo_style	custom step atoms ke temp c_1 v_Pbot # output equal-style variables
+thermo		10000000
+thermo_modify	lost error norm no
+compute_modify	thermo_temp dynamic yes
+
+
+dump		1 all custom 100000000 output-shear-*.txt id type x y z vx vy vz diameter mass c_stress[1] c_stress[2] c_stress[3] c_stress[4] c_stress[5] c_stress[6]
+
+#dump		2 all image 1000000 image.*.jpg diameter diameter zoom 1.8
+#dump_modify	2 pad 5 amap ${ds} ${dl} ca 0.0 2 min blue max red
+
+#dump		3 all movie 200000 movie.mpg diameter diameter zoom 1.8
+#dump_modify	3 pad 5 amap ${ds} ${dl} ca 0.0 2 min blue max red
+
+dump		2 all image 1 image.*.jpg type diameter zoom 1.8 size 600 1024
+dump_modify	2 pad 5
+
+dump		3 all movie 500000 movie.mpg type diameter zoom 1.8 size 600 1024
+dump_modify	3 pad 5
+
+
+variable	tauc equal (3.14^2+(ln($e))^2)^0.5*($m/4/v_kn)^0.5  # 7.94845662^(-5) for this kn
+timestep	$(v_tauc*0.01)  # Using a timestep of 3% tauc
+
+#run		1
+
+dump_modify 1 every 100000
+dump_modify 2 every 1000000
+
+run   		100000000
+#run			1999999
+
+write_restart	shearing-*.restart
+write_data		shearing-*.data
+
+run 		100000000
+write_restart	shearing-*.restart
+write_data		shearing-*.data
+
+#dump_modify 1 every 20000
+
+#run         20000000
+
+#write_restart	shearing-*.restart
+#write_data		shearing-*.data

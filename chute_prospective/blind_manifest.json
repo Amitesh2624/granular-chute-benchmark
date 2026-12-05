@@ -1,0 +1,34 @@
+{
+  "frozen_utc": "2026-12-05T15:16:33.177025+00:00",
+  "protocol_sha256": "1f7867361a183bebdbdbf5de2aa3fe1c1c1e685d9f043eb019b31d5b8920ca12",
+  "prediction_sha256": {
+    "blind_chute_w28_h33_s1201.npz": "540c2cbf2dc26cf8dba2cb4f180a6066043e4eddae8b12bc328d17d4ebfbdc14",
+    "blind_chute_w28_h33_s1213.npz": "b2a4e7953eca635367a97323bd94ee4c93ec98ce74edda6b53a2709d54ba7e4b",
+    "blind_chute_w52_h33_s1223.npz": "dd318bfa9fe3782bacb7d0d48ad2845b677b40d87cc54fe74109de7b39cfd278",
+    "blind_chute_w52_h33_s1237.npz": "7d4dedaa73a07859712096843ed5e03dd177d152a079bdc51b06463831557d26",
+    "blind_chute_w64_h21_s1249.npz": "66e27c7ecff8bf3257ce9c4089889d92a939b8afc8613a21542acccd37597c43",
+    "blind_chute_w64_h21_s1277.npz": "b4503f1fc731b1da43d9aa4b24b8a4207bea7056f83e4243645fa2dbef60483e"
+  },
+  "code_sha256": {
+    "chute_benchmark.py": "3ac5d06b050c536e251efa3c992dfb9fa8d60cec42b558f83c420bf7ade08aac",
+    "chute_research.py": "bf41614f75bae1600b9fd0f3375d256f7d9fb8368362fb3f05fbd3dd5c5db56c",
+    "dem_chute_data.py": "8b648ed338e267c0d33709c5684672e17d990ffea47931000b7fb476eac7db8d",
+    "chute_publication_study.ipynb": "df41faf24485d061234338a4a952e0e58af93a502c20283d5881928c7889d8c3",
+    "chute_prospective/run.py": "4dfef9f3994387abd4786afe8b2bc86086303a3bf8db5f423a61bef1f95457f4"
+  },
+  "packing": 0.5921611731560837,
+  "solver_weights": {
+    "Refit + solver fit": [
+      0.00175306503852222,
+      0.0003001736911081741,
+      0.05806035063521164,
+      0.009941553436005092
+    ],
+    "Tensor + solver fit": [
+      0.019358041617167223,
+      0.003314637322165933,
+      -0.0005114112240007878,
+      -8.75678833411833e-05
+    ]
+  }
+}
